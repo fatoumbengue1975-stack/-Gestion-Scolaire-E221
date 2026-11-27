@@ -15,22 +15,19 @@
 
     <div class="w-full min-h-screen">
 
-        <!-- Overlay mobile -->
         <div id="overlay" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
 
-        <!-- Sidebar -->
         <div id="sidebar" class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-hidden z-40 -translate-x-full md:translate-x-0 transition-transform duration-300">
 
-            <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
-
+             <a href="Dashboard.php">
+                <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
                 <div class="w-12 h-12 mt-1 bg-[url(images.jpg)] bg-cover bg-top rounded-xl shrink-0"></div>
-
                 <div class="w-33 max-w-full min-h-[60px] ml-4">
                     <h1 class="text-white text-xl font-bold mt-1">ECOLE 221</h1>
                     <p class="text-orange-200 font-bold text-[10px]">GESTION SCOLAIRE</p>
                 </div>
-
             </div>
+            </a>
 
             <a href="Dashboard.php" class="block mx-4 md:mx-8">
                 <div class="w-45 min-h-8 mt-12 rounded-[9px] flex items-center text-white text-sm">
@@ -75,7 +72,7 @@
             </a>
 
             <a href="deconnexion.php" class="block mx-4 md:mx-8">
-                <div class="w-45 min-h-8 mt-30 rounded-[9px] flex items-center text-white text-sm">
+                <div class="w-45 min-h-8 mt-100 md:mt-30 rounded-[9px] flex items-center text-white text-sm">
                     <i class="fa-solid fa-circle-arrow-left ml-5"></i>
                     <span class="font-bold ml-4">Se déconnecter</span>
                 </div>
@@ -83,7 +80,6 @@
 
         </div>
 
-        <!-- Contenu principal -->
         <div class="w-full md:ml-60 md:w-[calc(100%-15rem)] min-w-0 min-h-screen">
 
             <!-- Header -->
@@ -102,7 +98,6 @@
                     </p>
                 </div>
 
-                <!-- Profil et notifications -->
                 <div class="flex items-center gap-3 sm:gap-4">
 
                     <div class="w-8 sm:w-10 h-10 flex items-center justify-center relative">
@@ -125,10 +120,8 @@
 
             </div>
 
-            <!-- Zone de contenu -->
             <div class="pt-13 md:pt-17 min-h-screen bg-slate-50">
 
-                <!-- Fil d'Ariane -->
                 <div class="flex items-center gap-2 pt-6 px-4 sm:px-8 lg:px-10">
 
                     <div class="w-6 h-6 flex items-center justify-center shrink-0">
@@ -141,7 +134,6 @@
 
                 </div>
 
-                <!-- Titre et retour -->
                 <div class="w-full px-4 sm:px-8 lg:px-10 mt-3">
 
                     <div>
@@ -161,12 +153,10 @@
 
                 </div>
 
-                <!-- Formulaire -->
                 <div class="w-full px-4 sm:px-8 lg:px-10 mt-8 pb-8">
 
                     <div class="w-full bg-white border border-gray-200 rounded-xl overflow-hidden">
 
-                        <!-- En-tête du formulaire -->
                         <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-100">
 
                             <div class="w-9 h-9 flex items-center justify-center shrink-0">
@@ -185,10 +175,8 @@
 
                         </div>
 
-                        <!-- Corps du formulaire -->
                         <form action="ajoutniveaux.php" method="POST" class="p-4 sm:p-6">
 
-                            <!-- Code du niveau -->
                             <div class="w-full mb-5">
 
                                 <label for="code_niveau" class="block text-[11px] sm:text-xs font-semibold text-gray-800 mb-2">
@@ -205,7 +193,6 @@
 
                             </div>
 
-                            <!-- Libellé du niveau -->
                             <div class="w-full mb-5">
 
                                 <label for="libelle_niveau" class="block text-[11px] sm:text-xs font-semibold text-gray-800 mb-2">
@@ -222,7 +209,6 @@
 
                             </div>
 
-                            <!-- Message de vérification -->
                             <div class="flex items-start gap-3 mt-7 mb-5 px-3">
 
                                 <i class="fa-solid fa-circle-exclamation text-red-700 text-sm mt-1 shrink-0"></i>
@@ -234,7 +220,6 @@
 
                             </div>
 
-                            <!-- Boutons -->
                             <div class="w-full flex flex-col-reverse sm:flex-row sm:justify-between gap-3 border-t border-gray-100 pt-4">
 
                                 <a href="niveau.php" class="w-full sm:w-auto border border-gray-300 hover:bg-gray-100 transition rounded-lg px-5 h-10 flex items-center justify-center text-gray-700 text-[11px] font-semibold">
@@ -266,7 +251,6 @@
 
     </div>
 
-    <!-- JavaScript menu mobile -->
     <script>
 
         const menuBurger = document.getElementById("menuBurger");

@@ -38,14 +38,15 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
         <div id="sidebar" class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-hidden z-40 -translate-x-full md:translate-x-0 transition-transform duration-300">
 
-            <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
+             <a href="Dashboard.php">
+                <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
                 <div class="w-12 h-12 mt-1 bg-[url(images.jpg)] bg-cover bg-top rounded-xl shrink-0"></div>
-
                 <div class="w-33 max-w-full min-h-[60px] ml-4">
                     <h1 class="text-white text-xl font-bold mt-1">ECOLE 221</h1>
                     <p class="text-orange-200 font-bold text-[10px]">GESTION SCOLAIRE</p>
                 </div>
             </div>
+            </a>
 
             <a href="Dashboard.php" class="cursor-pointer block mx-4 md:mx-8">
                 <div class="w-45 min-h-8 ml-1 mt-12 rounded-[9px] flex items-center text-white text-sm">
@@ -90,7 +91,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
             </a>
 
             <a href="déconnexion.php" class="cursor-pointer block mx-4 md:mx-8">
-                <div class="w-45 min-h-8 mt-30 rounded-[9px] flex items-center text-white text-sm">
+                <div class="w-45 min-h-8 mt-100 md:mt-30 rounded-[9px] flex items-center text-white text-sm">
                     <i class="fa-solid fa-circle-arrow-left ml-5"></i>
                     <span class="font-bold ml-4">Se déconnecter</span>
                 </div>

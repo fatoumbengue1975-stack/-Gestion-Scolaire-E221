@@ -1,4 +1,3 @@
-
 <?php
 require_once 'Data.php';
 
@@ -23,17 +22,17 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
     <div class="w-full min-h-screen flex">
 
-        <!-- SIDEBAR -->
         <div id="sidebar" class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-hidden z-40 -translate-x-full md:translate-x-0 transition-transform duration-300">
 
-            <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
+            <a href="Dashboard.php">
+                <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
                 <div class="w-12 h-12 mt-1 bg-[url(images.jpg)] bg-cover bg-top rounded-xl shrink-0"></div>
-
                 <div class="w-33 max-w-full min-h-[60px] ml-4">
                     <h1 class="text-white text-xl font-bold mt-1">ECOLE 221</h1>
                     <p class="text-orange-200 font-bold text-[10px]">GESTION SCOLAIRE</p>
                 </div>
             </div>
+            </a>
 
             <a href="Dashboard.php" class="cursor-pointer block mx-4 md:mx-8">
                 <div class="w-45 min-h-8 mt-12 rounded-[9px] flex items-center text-white text-sm">
@@ -78,7 +77,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
             </a>
 
             <a href="deconnexion.php" class="cursor-pointer block mx-4 md:mx-8">
-                <div class="w-45 min-h-8 mt-30 rounded-[9px] flex items-center text-white text-sm">
+                <div class="w-45 min-h-8 mt-100 md:mt-30 rounded-[9px] flex items-center text-white text-sm">
                     <i class="fa-solid fa-circle-arrow-left ml-5"></i>
                     <button class="cursor-pointer font-bold ml-4">Se déconnecter</button>
                 </div>
@@ -86,23 +85,18 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
         </div>
 
-        <!-- FOND DU MENU MOBILE -->
         <div id="overlay" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
 
-        <!-- CONTENU PRINCIPAL -->
         <div class="w-full md:ml-60 md:w-[calc(100%-15rem)] min-w-0 min-h-screen">
 
-            <!-- HEADER -->
             <div class="w-full md:w-[calc(100%-15rem)] h-17 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-8 fixed top-0 left-0 md:left-60 z-20">
 
                 <div class="w-full max-w-[960px] h-12 flex items-center justify-between px-0 sm:px-5">
 
-                    <!-- MENU BURGER -->
                     <button id="menuBurger" type="button" class="md:hidden text-gray-800 text-xl mr-3">
                         <i class="fa-solid fa-bars"></i>
                     </button>
 
-                    <!-- RECHERCHE -->
                     <div class="hidden sm:flex w-80 h-7 flex-col justify-center border border-gray-300 rounded-full bg-gray-100">
                         <p class="text-gray-700 text-xs ml-3">
                             <i class="fa-solid fa-magnifying-glass text-gray-500"></i>
@@ -110,7 +104,6 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                         </p>
                     </div>
 
-                    <!-- PROFIL -->
                     <div class="h-12 flex items-center justify-between gap-2 sm:gap-3 ml-auto">
 
                         <div class="w-10 h-10 flex items-center justify-center relative">
@@ -134,7 +127,6 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
             </div>
 
-            <!-- TITRE ET BOUTON AJOUTER -->
             <div class="w-full px-4 sm:px-6 lg:px-10 mt-24 flex flex-wrap items-center justify-between gap-4">
 
                 <div>
@@ -151,14 +143,13 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
             </div>
 
-            <!-- CARTES DES NIVEAUX -->
             <div class="w-full px-4 sm:px-6 lg:px-10 mt-10 pb-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-7">
 
                 <?php foreach ($_SESSION["niveaux"] as $niveau): ?>
 
-                    <div class="min-h-[190px] bg-white border border-gray-200 rounded-xl flex flex-col items-center py-3">
+                    <div class="min-h-[190px] bg-white border border-gray-200 rounded-xl flex flex-col items-center py-3 shadow-sm p-2  transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
 
-                        <div class="w-11 h-11 bg-red-100 rounded-full flex items-center justify-center">
+                        <div class="w-11 h-11 bg-red-100 rounded-full flex items-center justify-center ">
                             <p class="text-red-700 text-xl font-bold">
                                 <?= htmlspecialchars($niveau["code_niveau"]) ?>
                             </p>
@@ -196,7 +187,6 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
     </div>
 
-    <!-- JAVASCRIPT DU MENU MOBILE -->
     <script>
         const sidebar = document.getElementById("sidebar");
         const menuBurger = document.getElementById("menuBurger");

@@ -27,15 +27,16 @@ require_once 'Data.php';
 
          <aside id="sidebar"
             class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-y-auto overflow-x-hidden z-40 transition-transform duration-300 -translate-x-full md:translate-x-0">
-
-            <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
+            <a href="Dashboard.php">
+                <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
                 <div class="w-12 h-12 mt-1 bg-[url(images.jpg)] bg-cover bg-top rounded-xl shrink-0"></div>
-
                 <div class="w-33 max-w-full min-h-[60px] ml-4">
                     <h1 class="text-white text-xl font-bold mt-1">ECOLE 221</h1>
                     <p class="text-orange-200 font-bold text-[10px]">GESTION SCOLAIRE</p>
                 </div>
             </div>
+            </a>
+            
 
             <a href="Dashboard.php" class="cursor-pointer block mx-4 md:mx-8">
                 <div class="w-42 min-h-8 ml-1 bg-orange-200 mt-12 rounded-[9px] flex items-center justify-center text-red-800 text-sm">
@@ -80,7 +81,7 @@ require_once 'Data.php';
             </a>
 
             <a href="déconnexion.php" class="cursor-pointer block mx-4 md:mx-8">
-                <div class="w-45 min-h-8 mt-30 mb-6 rounded-[9px] flex items-center text-white text-sm">
+                <div class="w-45 min-h-8 mt-100 md:mt-30 mb-6 rounded-[9px] flex items-center text-white text-sm">
                     <i class="fa-solid fa-circle-arrow-left ml-5"></i>
                     <span class="font-bold ml-4">Se déconnecter</span>
                 </div>
@@ -153,7 +154,8 @@ require_once 'Data.php';
 
                 <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 mt-7">
 
-                    <div class="min-w-0 h-28 rounded-xl bg-white border border-gray-200 shadow-sm p-3">
+                    <div class="min-w-0 h-28 rounded-xl bg-white border border-gray-200 shadow-sm p-2  transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg ">
+                        
                         <div class="w-10 h-10 rounded-[10px] bg-red-100 flex items-center justify-center">
                             <i class="fa-solid fa-sliders rotate-90" style="color: rgb(208, 25, 25);"></i>
                         </div>
@@ -164,7 +166,7 @@ require_once 'Data.php';
                         <p class="text-xs mt-1 text-green-500">Toutes actives</p>
                     </div>
 
-                    <div class="min-w-0 h-28 rounded-xl bg-white border border-gray-200 shadow-sm p-3">
+                    <div class="min-w-0 h-28 rounded-xl bg-white border border-gray-200 shadow-sm p-2 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                         <div class="w-10 h-10 rounded-[10px] bg-red-100 flex items-center justify-center">
                             <i class="fa-solid fa-sliders" style="color: rgb(208, 25, 25);"></i>
                         </div>
@@ -175,7 +177,7 @@ require_once 'Data.php';
                         <p class="text-xs mt-1 text-green-500">De L1 à M2</p>
                     </div>
 
-                    <div class="min-w-0 28 rounded-xl bg-white border border-gray-200 shadow-sm p-3">
+                    <div class="min-w-0 28 rounded-xl bg-white border border-gray-200 shadow-sm p-2 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                         <div class="w-10 h-10 rounded-[10px] bg-red-100 flex items-center justify-center">
                             <i class="fa-solid fa-users" style="color: rgb(208, 25, 25);"></i>
                         </div>
@@ -186,7 +188,7 @@ require_once 'Data.php';
                         <p class="text-xs mt-1 text-green-500">Salles assignées</p>
                     </div>
 
-                    <div class="min-w-0 h-28 rounded-xl bg-white border border-gray-200 shadow-sm p-3">
+                    <div class="min-w-0 h-28 rounded-xl bg-white border border-gray-200 shadow-sm p-2 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                         <div class="w-10 h-10 rounded-[10px] bg-red-100 flex items-center justify-center">
                             <i class="fa-solid fa-graduation-cap" style="color: rgb(208, 25, 25);"></i>
                         </div>
@@ -197,7 +199,7 @@ require_once 'Data.php';
                         <p class="text-xs mt-1 text-green-500">Inscrits confirmés</p>
                     </div>
 
-                    <div class="min-w-0 28 rounded-xl bg-white border border-gray-200 shadow-sm p-3">
+                    <div class="min-w-0 28 rounded-xl bg-white border border-gray-200 shadow-sm p-2 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                         <div class="w-10 h-10 rounded-[10px] bg-red-100 flex items-center justify-center">
                             <i class="fa-solid fa-graduation-cap" style="color: rgb(208, 25, 25);"></i>
                         </div>
@@ -208,7 +210,7 @@ require_once 'Data.php';
                         <p class="text-xs mt-1 text-green-500">Effectif féminin</p>
                     </div>
 
-                    <div class="min-w-0 28 rounded-xl bg-white border border-gray-200 shadow-sm p-3">
+                    <div class="min-w-0 28 rounded-xl bg-white border border-gray-200 shadow-sm p-2 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                         <div class="w-10 h-10 rounded-[10px] bg-red-100 flex items-center justify-center">
                             <i class="fa-solid fa-graduation-cap" style="color: rgb(208, 25, 25);"></i>
                         </div>
