@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $_SESSION["connecte"] = true;
 
-        header("Location: Dashbord.php");
+        header("Location: dashbord.php");
         exit;
         
     } else {
@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <div class="w-auto mx-6 md:mx-8 mt-8 md:mt-10">
 
-                <form action="connexion.php" method="POST">
+                <form action="index.php" method="POST">
 
                     <label for="email" class="text-sm font-semibold text-bleu-800">Adress e-mail</label>
                     <br>
