@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <body class="bg-gray-200">
 
-    <div class="w-[95%] max-w-[800px] min-h-[520px] bg-white rounded-2xl shadow flex flex-col md:flex-row mx-auto mt-4 md:mt-5 mb-4 overflow-hidden">
+    <div class="w-[95%] max-w-[800px] min-h-[520px]   bg-white rounded-2xl shadow flex flex-col md:flex-row mx-auto mt-10 md:mt-5 mb-4 overflow-hidden">
 
         <div class="w-full md:w-[49%] min-h-[230px] md:min-h-[520px] bg-red-800 rounded-tr-[50%] md:rounded-tr-[50%] rounded-bl-[25%] rounded-tl-[3%] flex items-center justify-center">
 
