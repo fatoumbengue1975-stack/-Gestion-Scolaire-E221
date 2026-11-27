@@ -16,7 +16,7 @@ if (isset($_POST["ajout"])) {
 }
 
 if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
-    header("Location: connexion.php");
+    header("Location: index.php");
     exit;
 }
 
@@ -47,7 +47,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                 </div>
             </div>
 
-            <a href="dashbord.php" class="cursor-pointer block mx-4 md:mx-8">
+            <a href="Dashboard.php" class="cursor-pointer block mx-4 md:mx-8">
                 <div class="w-45 min-h-8 ml-1 mt-12 rounded-[9px] flex items-center text-white text-sm">
                     <i class="fa-solid fa-house ml-5"></i>
                     <span class="font-bold ml-3">Tableau de bord</span>

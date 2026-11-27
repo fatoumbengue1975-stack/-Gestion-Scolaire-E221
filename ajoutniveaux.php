@@ -32,7 +32,7 @@
 
             </div>
 
-            <a href="dashbord.php" class="block mx-4 md:mx-8">
+            <a href="Dashboard.php" class="block mx-4 md:mx-8">
                 <div class="w-45 min-h-8 mt-12 rounded-[9px] flex items-center text-white text-sm">
                     <i class="fa-solid fa-house ml-5"></i>
                     <span class="font-bold ml-4">Tableau de bord</span>
