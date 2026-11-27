@@ -78,7 +78,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
             </a>
 
             <a href="déconnexion.php" class="cursor-pointer block mx-4 md:mx-8 ">
-                <div class="w-45 min-h-8 mt-100 md:mt-30 rounded-[9px] flex items-center text-white text-sm  p-2  transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div class="w-45 min-h-8 mt-80 md:mt-30 rounded-[9px] flex items-center text-white text-sm  p-2  transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                     <i class="fa-solid fa-circle-arrow-left ml-5"></i>
                     <button type="button" class="cursor-pointer font-bold ml-4">Se déconnecter</button>
                 </div>
