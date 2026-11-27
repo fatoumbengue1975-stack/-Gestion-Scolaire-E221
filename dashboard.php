@@ -37,7 +37,7 @@ require_once 'Data.php';
                 </div>
             </div>
 
-            <a href="dashbord.php" class="cursor-pointer block mx-4 md:mx-8">
+            <a href="dashboard.php" class="cursor-pointer block mx-4 md:mx-8">
                 <div class="w-42 min-h-8 ml-1 bg-orange-200 mt-12 rounded-[9px] flex items-center justify-center text-red-800 text-sm">
                     <i class="fa-solid fa-house" style="color: rgb(148, 3, 3);"></i>
                     <span class="font-bold ml-3">Tableau de bord</span>
