@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $_SESSION["connecte"] = true;
 
-        header("Location: dashboard.php");
+        header("Location: Dashboard.php");
         exit;
         
     } else {

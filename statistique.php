@@ -2,7 +2,7 @@
 require_once 'Data.php';
 
 if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
-    header("Location: connexion.php");
+    header("Location: index.php");
     exit;
 }
 ?>
