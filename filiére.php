@@ -1,3 +1,4 @@
+
 <?php
 require_once 'Data.php';
 
@@ -20,8 +21,8 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 <body class="bg-gray-100 m-0">
 
     <div class="w-full min-h-screen flex">
- 
-        <div class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-hidden">
+
+        <div id="sidebar" class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-hidden z-40 -translate-x-full md:translate-x-0 transition-transform duration-300">
 
             <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
                 <div class="w-12 h-12 mt-1 bg-[url(images.jpg)] bg-cover bg-top rounded-xl shrink-0"></div>
@@ -40,7 +41,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
             </a>
 
             <a href="filiére.php" class="cursor-pointer block mx-4 md:mx-8">
-                <div class="w-42 min-h-8 ml-1 bg-orange-200 mt-4 rounded-[9px] flex items-center  text-red-800 text-sm">
+                <div class="w-42 min-h-8 ml-1 bg-orange-200 mt-4 rounded-[9px] flex items-center text-red-800 text-sm">
                     <i class="fa-solid fa-sliders rotate-90 ml-4"></i>
                     <span class="font-bold ml-4">Filières</span>
                 </div>
@@ -83,39 +84,48 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
         </div>
 
-        <div class="w-[calc(100%-15rem)] ml-60 min-w-0 min-h-screen">
+        <div id="overlay" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
 
-            <div class="w-[calc(100%-15rem)] ml-60 bg-white h-17 flex items-center justify-center fixed top-0 left-0 z-10">
+        <div class="w-full md:ml-60 md:w-[calc(100%-15rem)] min-w-0 min-h-screen">
 
-                <div class="w-full max-w-[960px] h-12 flex items-center justify-between px-5  ">
+            <div class="w-full md:w-[calc(100%-15rem)] bg-white h-17 flex items-center justify-center fixed top-0 left-0 md:left-60 z-20">
 
-                    <div class="w-80 h-7 flex flex-col justify-center  border border-gray-300 rounded-full bg-gray-100">
-                        <p class="text-gray-700 text-xs ml-3"><i class="fa-solid fa-magnifying-glass text-gray-500 "></i>   Recherche une filiére.......................</p>
+                <div class="w-full max-w-[960px] h-12 flex items-center justify-between px-4 sm:px-5">
+
+                    <button id="menuBurger" type="button" class="md:hidden text-gray-800 text-xl mr-3">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="hidden sm:flex w-80 h-7 flex-col justify-center border border-gray-300 rounded-full bg-gray-100">
+                        <p class="text-gray-700 text-xs ml-3">
+                            <i class="fa-solid fa-magnifying-glass text-gray-500"></i>
+                            Recherche une filiére.......................
+                        </p>
                     </div>
 
-                    <div class="h-12 flex items-center justify-between gap-3 ml-4">
+                    <div class="h-12 flex items-center justify-between gap-2 sm:gap-3 ml-auto">
 
                         <div class="w-10 h-10 flex items-center justify-center relative">
                             <i class="fa-solid fa-bell text-[18px] text-slate-950"></i>
                             <span class="absolute top-1 right-1 bg-red-600 text-white rounded-full text-[9px] w-3 h-3 flex items-center justify-center">3</span>
                         </div>
 
-                        <div class="w-11 h-11 shrink-0 bg-[url(profil.jpg)] bg-cover bg-top rounded-full  ml-4"></div>
+                        <div class="w-11 h-11 shrink-0 bg-[url(profil.jpg)] bg-cover bg-top rounded-full ml-1 sm:ml-4"></div>
 
-                        <div class="min-w-0">
+                        <div class="min-w-0 hidden sm:block">
                             <p class="text-[13px] font-bold text-gray-700">Abdou Diop</p>
                             <p class="text-[12px] text-gray-700">Administrateur</p>
                         </div>
 
-                        <div class="w-10 h-10 flex items-center justify-center ">
-                            <i class="fa-solid fa-check text-slate-950 ml-6"></i>
+                        <div class="w-6 sm:w-10 h-10 flex items-center justify-center">
+                            <i class="fa-solid fa-check text-slate-950"></i>
                         </div>
 
                     </div>
                 </div>
             </div>
 
-            <div class="w-full px-8 lg:px-11 mt-24 flex flex-wrap items-center justify-between gap-4">
+            <div class="w-full px-4 sm:px-6 lg:px-11 mt-24 flex flex-wrap items-center justify-between gap-4">
 
                 <div>
                     <h2 class="text-[22px] font-bold text-gray-800">Filières</h2>
@@ -123,95 +133,108 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                         Gérez les différentes filières de l’établissement
                     </p>
                 </div>
+
                 <a href="ajoutfiliére.php">
-                     <button type="button" class="bg-red-800 hover:bg-red-700 text-white text-[12px] font-semibold px-4 py-2 rounded-lg flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-plus"></i>
-                    Ajouter une filière
-                </button>
+                    <button type="button" class="bg-red-800 hover:bg-red-700 text-white text-[12px] font-semibold px-4 py-2 rounded-lg flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        Ajouter une filière
+                    </button>
                 </a>
 
-               
-
-            </div> 
-
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 px-8 lg:px-11 mt-8 pb-8">
-
-    <?php foreach ($_SESSION["filieres"] as $filiere) { ?>
-
-        <div class="bg-white rounded-lg p-3 shadow-sm min-h-[170px] flex flex-col justify-between">
-
-            <div class="flex gap-3">
-                
-                
-                <div class="w-7 h-7 mt-1 shrink-0 rounded-full bg-red-200 flex items-center justify-center">
-                     <?php
-                     if ($filiere["code_filiere"] == "DEVWEB") {
-                         echo '<i class="fa-solid fa-code text-red-800"></i>';
-                     } elseif ($filiere["code_filiere"] == "RESEAU") {
-                         echo '<i class="fa-solid fa-network-wired text-red-800"></i>';
-                     } elseif ($filiere["code_filiere"] == "DATA") {
-                         echo '<i class="fa-solid fa-database text-red-800"></i>';
-                     } elseif ($filiere["code_filiere"] == "MOBILE"){
-                         echo '<i class="fa-solid fa-mobile-screen-button text-red-800"></i>';
-                     } elseif ($filiere["code_filiere"] == "UI UX"){
-                         echo '<i class="fa-solid fa-pen-ruler text-red-800"></i>';
-                     }  elseif ($filiere["code_filiere"] == "CYBER"){
-                         echo '<i class="fa-solid fa-user-shield text-red-800"></i>';
-                     } elseif ($filiere["code_filiere"] == "IA"){
-                         echo '<i class="fa-solid fa-brain text-red-800"></i>';
-                     } elseif ($filiere["code_filiere"] == "CLOUD"){
-                         echo '<i class="fa-solid fa-cloud text-red-800"></i>';
-                     }else {
-                         echo '<i class="fa-solid fa-microchip  text-red-800"></i>';
-                     }
-                     ?>
-                </div>
-
-                <div class="min-w-0">
-
-                    <p class="text-[15px] font-semibold text-gray-800">
-                        <?= htmlspecialchars($filiere["code_filiere"]) ?>
-                    </p>
-
-                    <p class="text-[14px] font-medium text-gray-800">
-                        <?= htmlspecialchars($filiere["nom_filiere"]) ?>
-                    </p>
-
-                    <p class="text-[13px] text-gray-700 mt-1">
-                        Responsable :
-                        <strong><?= htmlspecialchars($filiere["responsable"]) ?></strong>
-                    </p>
-
-                    <p class="text-[11px] leading-[15px] text-gray-700">
-                        <?= htmlspecialchars($filiere["description"]) ?>
-                    </p>
-
-                </div>
             </div>
 
-            <div class="flex gap-2 mt-3 px-0.5">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 px-4 sm:px-6 lg:px-11 mt-8 pb-8">
 
-                <button type="button"
-                        class="flex-1 border cursor-pointer border-indigo-900 text-indigo-950 rounded-md py-1 text-[11px]">
-                    <i class="fa-solid fa-pen mr-2"></i>Modifier
-                </button>
+                <?php foreach ($_SESSION["filieres"] as $filiere) { ?>
 
-                <button type="button"
-                        class="flex-1 border border-red-300 bg-red-200 cursor-pointer text-red-700 rounded-md py-1 text-[11px]">
-                    Supprimer
-                </button>
+                    <div class="bg-white rounded-lg p-3 shadow-sm min-h-[170px] flex flex-col justify-between">
+
+                        <div class="flex gap-3">
+
+                            <div class="w-7 h-7 mt-1 shrink-0 rounded-full bg-red-200 flex items-center justify-center">
+                                <?php
+                                if ($filiere["code_filiere"] == "DEVWEB") {
+                                    echo '<i class="fa-solid fa-code text-red-800"></i>';
+                                } elseif ($filiere["code_filiere"] == "RESEAU") {
+                                    echo '<i class="fa-solid fa-network-wired text-red-800"></i>';
+                                } elseif ($filiere["code_filiere"] == "DATA") {
+                                    echo '<i class="fa-solid fa-database text-red-800"></i>';
+                                } elseif ($filiere["code_filiere"] == "MOBILE"){
+                                    echo '<i class="fa-solid fa-mobile-screen-button text-red-800"></i>';
+                                } elseif ($filiere["code_filiere"] == "UI UX"){
+                                    echo '<i class="fa-solid fa-pen-ruler text-red-800"></i>';
+                                } elseif ($filiere["code_filiere"] == "CYBER"){
+                                    echo '<i class="fa-solid fa-user-shield text-red-800"></i>';
+                                } elseif ($filiere["code_filiere"] == "IA"){
+                                    echo '<i class="fa-solid fa-brain text-red-800"></i>';
+                                } elseif ($filiere["code_filiere"] == "CLOUD"){
+                                    echo '<i class="fa-solid fa-cloud text-red-800"></i>';
+                                } else {
+                                    echo '<i class="fa-solid fa-microchip text-red-800"></i>';
+                                }
+                                ?>
+                            </div>
+
+                            <div class="min-w-0">
+
+                                <p class="text-[15px] font-semibold text-gray-800">
+                                    <?= htmlspecialchars($filiere["code_filiere"]) ?>
+                                </p>
+
+                                <p class="text-[14px] font-medium text-gray-800">
+                                    <?= htmlspecialchars($filiere["nom_filiere"]) ?>
+                                </p>
+
+                                <p class="text-[13px] text-gray-700 mt-1">
+                                    Responsable :
+                                    <strong><?= htmlspecialchars($filiere["responsable"]) ?></strong>
+                                </p>
+
+                                <p class="text-[11px] leading-[15px] text-gray-700">
+                                    <?= htmlspecialchars($filiere["description"]) ?>
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 mt-3 px-0.5">
+
+                            <button type="button"
+                                    class="flex-1 border cursor-pointer border-indigo-900 text-indigo-950 rounded-md py-1 text-[11px]">
+                                <i class="fa-solid fa-pen mr-2"></i>Modifier
+                            </button>
+
+                            <button type="button"
+                                    class="flex-1 border border-red-300 bg-red-200 cursor-pointer text-red-700 rounded-md py-1 text-[11px]">
+                                Supprimer
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                <?php } ?>
 
             </div>
-
-        </div>
-
-    <?php } ?>
-
-</div>
-
 
         </div>
     </div>
+
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const menuBurger = document.getElementById("menuBurger");
+        const overlay = document.getElementById("overlay");
+
+        menuBurger.addEventListener("click", function () {
+            sidebar.classList.toggle("-translate-x-full");
+            overlay.classList.toggle("hidden");
+        });
+
+        overlay.addEventListener("click", function () {
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        });
+    </script>
 
 </body>
 </html>

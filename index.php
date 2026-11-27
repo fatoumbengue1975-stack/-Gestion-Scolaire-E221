@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         header("Location: dashbord.php");
         exit;
-
+        
     } else {
         echo "E-mail ou mot de passe incorrect";
     }

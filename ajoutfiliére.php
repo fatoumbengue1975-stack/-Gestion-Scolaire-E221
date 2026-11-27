@@ -12,15 +12,15 @@ if (isset($_POST["ajout"])) {
 
     $_SESSION["filieres"][] = $filiere;
     header("Location: filiére.php");
-    exit; 
+    exit;
 }
+
 if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
     header("Location: connexion.php");
     exit;
 }
 
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -36,7 +36,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
     <div class="w-full min-h-screen flex">
 
-            <div class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-hidden">
+        <div id="sidebar" class="w-60 shrink-0 bg-red-800 h-screen fixed left-0 top-0 overflow-hidden z-40 -translate-x-full md:translate-x-0 transition-transform duration-300">
 
             <div class="w-45 h-15 mt-4 ml-9 flex justify-between">
                 <div class="w-12 h-12 mt-1 bg-[url(images.jpg)] bg-cover bg-top rounded-xl shrink-0"></div>
@@ -55,7 +55,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
             </a>
 
             <a href="filiére.php" class="cursor-pointer block mx-4 md:mx-8">
-                <div class="w-42 min-h-8 ml-1 bg-orange-200 mt-4 rounded-[9px] flex items-center  text-red-800 text-sm">
+                <div class="w-42 min-h-8 ml-1 bg-orange-200 mt-4 rounded-[9px] flex items-center text-red-800 text-sm">
                     <i class="fa-solid fa-sliders rotate-90 ml-4"></i>
                     <span class="font-bold ml-4">Filières</span>
                 </div>
@@ -98,43 +98,52 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
         </div>
 
-        <div class="w-[calc(100%-15rem)] ml-60 min-w-0 min-h-screen">
+        <div id="overlay" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
 
-            <div class="w-[calc(100%-15rem)] ml-60 bg-white h-17 flex items-center justify-center fixed top-0 left-0 z-10">
+        <div class="w-full md:ml-60 md:w-[calc(100%-15rem)] min-w-0 min-h-screen">
 
-                <div class="w-full max-w-[960px] h-12 flex items-center justify-between px-5  ">
+            <div class="w-full md:w-[calc(100%-15rem)] bg-white h-17 flex items-center justify-center fixed top-0 left-0 md:left-60 z-20">
 
-                    <div class="w-80 h-7 flex flex-col justify-center  border border-gray-300 rounded-full bg-gray-100">
-                        <p class="text-gray-700 text-xs ml-3"><i class="fa-solid fa-magnifying-glass text-gray-500 "></i>   Recherche une filiére.......................</p>
+                <div class="w-full max-w-[960px] h-12 flex items-center justify-between px-4 sm:px-5">
+
+                    <button id="menuBurger" type="button" class="md:hidden text-gray-800 text-xl mr-3">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div class="hidden sm:flex w-80 h-7 flex-col justify-center border border-gray-300 rounded-full bg-gray-100">
+                        <p class="text-gray-700 text-xs ml-3">
+                            <i class="fa-solid fa-magnifying-glass text-gray-500"></i>
+                            Recherche une filiére.......................
+                        </p>
                     </div>
 
-                    <div class="h-12 flex items-center justify-between gap-3 ml-4">
+                    <div class="h-12 flex items-center justify-between gap-2 sm:gap-3 ml-auto">
 
                         <div class="w-10 h-10 flex items-center justify-center relative">
                             <i class="fa-solid fa-bell text-[18px] text-slate-950"></i>
                             <span class="absolute top-1 right-1 bg-red-600 text-white rounded-full text-[9px] w-3 h-3 flex items-center justify-center">3</span>
                         </div>
 
-                        <div class="w-11 h-11 shrink-0 bg-[url(profil.jpg)] bg-cover bg-top rounded-full  ml-4"></div>
+                        <div class="w-11 h-11 shrink-0 bg-[url(profil.jpg)] bg-cover bg-top rounded-full ml-1 sm:ml-4"></div>
 
-                        <div class="min-w-0">
+                        <div class="min-w-0 hidden sm:block">
                             <p class="text-[13px] font-bold text-gray-700">Abdou Diop</p>
                             <p class="text-[12px] text-gray-700">Administrateur</p>
                         </div>
 
-                        <div class="w-10 h-10 flex items-center justify-center ">
-                            <i class="fa-solid fa-check text-slate-950 ml-6"></i>
+                        <div class="w-6 sm:w-10 h-10 flex items-center justify-center">
+                            <i class="fa-solid fa-check text-slate-950"></i>
                         </div>
 
                     </div>
                 </div>
             </div>
 
-            <div class="px-6 lg:px-9 pt-20 pb-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="px-4 sm:px-6 lg:px-9 pt-24 pb-5 flex flex-wrap items-center justify-between gap-4">
 
                 <div>
                     <div class="flex items-center gap-2 mb-2">
-                        <div class="w-8 h-8  rounded-lg flex items-center justify-center">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center">
                             <i class="fa-solid fa-graduation-cap text-red-700"></i>
                         </div>
                         <span class="text-xs text-gray-500">Gestion scolaire / Filières / Ajout</span>
@@ -150,24 +159,24 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                 </div>
 
                 <a href="filiére.php"
-                   class="bg-red-800  hover:bg-red-700 text-white text-xs mt-10 font-semibold px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm">
+                   class="bg-red-800 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-arrow-left"></i>
                     Retour à la liste
                 </a>
 
             </div>
 
-            <div class="px-5 sm:px-8 pb-10">
+            <div class="px-4 sm:px-8 pb-10">
 
-                <div class="max-w-[720px] mx-auto bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden mt-6">
+                <div class="w-full max-w-[720px] mx-auto bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden mt-6">
 
-                    <div class="px-6 sm:px-8 py-2 border-b border-gray-100 flex items-center gap-4">
+                    <div class="px-4 sm:px-8 py-3 border-b border-gray-100 flex items-center gap-4">
 
-                        <div class="w-12 h-12 shrink-0  rounded-xl flex items-center justify-center">
+                        <div class="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center">
                             <i class="fa-solid fa-file-circle-plus text-red-700 text-xl"></i>
                         </div>
 
-                        <div>
+                        <div class="min-w-0">
                             <h3 class="text-base font-bold text-gray-800">
                                 Informations de la filière
                             </h3>
@@ -178,7 +187,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
                     </div>
 
-                    <form action="ajoutfiliére.php" method="POST" class="px-6 sm:px-8 py-5">
+                    <form action="ajoutfiliére.php" method="POST" class="px-4 sm:px-8 py-5">
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
 
@@ -187,7 +196,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                                     Code de la filière <span class="text-red-600">*</span>
                                 </label>
 
-                                <div class="flex items-center border border-gray-300 rounded-lg px-5 h-10  bg-white ">
+                                <div class="flex items-center border border-gray-300 rounded-lg px-5 h-10 bg-white">
                                     <input type="text"
                                            id="code"
                                            name="code"
@@ -195,8 +204,6 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                                            required
                                            class="w-full py-3 px-3 text-sm outline-none bg-transparent placeholder:text-gray-400">
                                 </div>
-
-                               
                             </div>
 
                             <div>
@@ -204,7 +211,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                                     Nom de la filière <span class="text-red-600">*</span>
                                 </label>
 
-                                <div class="flex items-center border border-gray-300 rounded-lg px-3 h-10  bg-white ">
+                                <div class="flex items-center border border-gray-300 rounded-lg px-3 h-10 bg-white">
                                     <input type="text"
                                            id="nom"
                                            name="nom"
@@ -240,13 +247,11 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                                           required
                                           placeholder="Décrivez brièvement les objectifs, les compétences et les enseignements de cette filière..."
                                           class="w-full border border-gray-300 rounded-lg p-3 text-sm outline-none resize-y placeholder:text-gray-400"></textarea>
-
-                                
                             </div>
 
                         </div>
 
-                        <div class="mt- p-4   flex items-start gap-3">
+                        <div class="mt-4 p-4 flex items-start gap-3">
                             <i class="fa-solid fa-circle-info text-red-700 mt-0.5"></i>
                             <p class="text-xs text-gray-600 leading-5">
                                 Vérifiez les informations saisies avant de créer la filière.
@@ -263,7 +268,7 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
                             </a>
 
                             <button type="submit"
-                            name="ajout"
+                                    name="ajout"
                                     class="w-full sm:w-auto bg-red-800 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-plus"></i>
                                 Ajouter la filière
@@ -278,6 +283,22 @@ if (!isset($_SESSION["connecte"]) || $_SESSION["connecte"] !== true) {
 
         </div>
     </div>
+
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const menuBurger = document.getElementById("menuBurger");
+        const overlay = document.getElementById("overlay");
+
+        menuBurger.addEventListener("click", function () {
+            sidebar.classList.toggle("-translate-x-full");
+            overlay.classList.toggle("hidden");
+        });
+
+        overlay.addEventListener("click", function () {
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        });
+    </script>
 
 </body>
 </html>
